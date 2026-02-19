@@ -1,0 +1,78 @@
+<div class="page-heading">
+      <div>
+        <h1 class="page-title">Accounts</h1>
+        <p class="page-subtitle">Manage all your bank accounts in one place.</p>
+      </div>
+      <button class="btn-primary">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/></svg>
+        Open New Account
+      </button>
+</div>
+    <div class="summary-bar">
+      <div class="summary-item">
+        <span class="summary-label">Total Assets</span>
+        <span class="summary-value">{{ totalAssets | currency }}</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-item">
+        <span class="summary-label">Total Credit</span>
+        <span class="summary-value credit">{{ totalCredit | currency }}</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-item">
+        <span class="summary-label">Net Worth</span>
+        <span class="summary-value">{{ totalAssets - totalCredit | currency }}</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-item">
+        <span class="summary-label">Active Accounts</span>
+        <span class="summary-value">{{ accounts.length }}</span>
+      </div>
+    </div>
+
+    <!-- Account cards -->
+    <div class="accounts-grid">
+      @for (account of accounts; track account.id) {
+        <div class="account-card" [class]="'account-card--' + account.type.toLowerCase()">
+          <div class="account-card-header">
+            <div class="account-type-badge" [class]="'badge--' + account.type.toLowerCase()">
+              {{ account.type }}
+            </div>
+            <span class="account-status" [class.status--active]="account.status === 'Active'">
+              <span class="status-dot"></span>
+              {{ account.status }}
+            </span>
+          </div>
+
+          <div class="account-number">•••• •••• {{ account.accountNumber.slice(-4) }}</div>
+
+          <div class="account-balance-section">
+            <div>
+              <div class="balance-label">Current Balance</div>
+              <div class="balance-value">{{ account.balance | currency:account.currency }}</div>
+            </div>
+            <div>
+              <div class="balance-label">Available</div>
+              <div class="balance-value available">{{ account.availableBalance | currency:account.currency }}</div>
+            </div>
+          </div>
+
+          <div class="account-meta">
+            <div class="meta-item">
+              <span class="meta-label">Interest Rate</span>
+              <span class="meta-value">{{ account.interestRate }}%</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Opened</span>
+              <span class="meta-value">{{ account.openedDate }}</span>
+            </div>
+          </div>
+
+          <div class="account-actions">
+            <button class="action-btn action-btn--primary">Transfer</button>
+            <button class="action-btn action-btn--ghost">Statements</button>
+            <button class="action-btn action-btn--ghost">Details</button>
+          </div>
+        </div>
+      }
+</div>
